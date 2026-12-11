@@ -1,8 +1,8 @@
 # ЦОД ФТЛ / FTL DATA
 
-Портал: https://dimaystinov.github.io/ftldata/
-Основной сайт: https://ftldata.duckdns.org/
+Портал: https://dimaystinov.ru/ftldata/
+Сервисы: https://dimaystinov.ru/courses/, https://dimaystinov.ru/tippsy/, https://dimaystinov.ru/quiz/
 
-Все четыре видео сохранены в релизе ftldata-media-2026-10-30 этого репозитория. Плееры используют файлы GitHub Releases; обложки находятся в ftldata/media. SHA-256 всех загруженных файлов совпадает с локальными копиями.
+Четыре видео сохранены на московском сервере и доступны по пути `/ftldata/media/videos/` на основном домене; обложки находятся в `ftldata/media`. Исходные файлы доступны в релизе `ftldata-media-2026-10-30` этого репозитория.
 
-Каталог, фильтры и стили работают на GitHub Pages. Помощник открывается на основном сайте, где работает его сервер.
+Каталог, фильтры и стили опубликованы через основной домен. Курсы, Tippsy и квиз открываются через обратное прокси на путях `/courses/`, `/tippsy/` и `/quiz/`.

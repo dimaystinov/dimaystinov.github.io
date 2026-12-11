@@ -86,7 +86,7 @@ International Intelligent RoboSports Cup 2025 · Гаосюн, Тайвань ·
 
 Хакатон, 17–23 марта 2025 года. Сертификат участника Дмитрия Устинова; призовое место не указано.
 
-[Документ из личного архива](https://dimaystinov.github.io/docs/personal-awards.html#diploma-37)
+[Документ из личного архива](https://dimaystinov.ru/docs/personal-awards.html#diploma-37)
 
 
 
@@ -150,7 +150,7 @@ FIRA RoboSports Cup Asia в Намвоне, Республика Корея, 5�
 
 Томск, 11–14 мая 2023 года. Junior Humanoid Soccer: Robokit B — второе, Robokit A — третье место.
 
-[Документ из личного архива](https://dimaystinov.github.io/docs/personal-awards.html#diploma-32)
+[Документ из личного архива](https://dimaystinov.ru/docs/personal-awards.html#diploma-32)
 
 
 
@@ -158,7 +158,7 @@ FIRA RoboSports Cup Asia в Намвоне, Республика Корея, 5�
 
 18–23 августа 2022 года. Сертификат подтверждает участие Дмитрия Устинова как тренера Robokit B в HuroCup Jr.; место не указано.
 
-[Документ из личного архива](https://dimaystinov.github.io/docs/personal-awards.html#diploma-26)
+[Документ из личного архива](https://dimaystinov.ru/docs/personal-awards.html#diploma-26)
 
 
 
@@ -166,7 +166,7 @@ FIRA RoboSports Cup Asia в Намвоне, Республика Корея, 5�
 
 Томск, 12–15 мая 2022 года. Junior Humanoid Soccer: Robokit C — третье место.
 
-[Документ из личного архива](https://dimaystinov.github.io/docs/personal-awards.html#diploma-28)
+[Документ из личного архива](https://dimaystinov.ru/docs/personal-awards.html#diploma-28)
 
 
 
@@ -206,7 +206,7 @@ FIRA SimulCup 2021 — международные соревнования в г
 
 XIX научно-практическая конференция Физтех-лицея, 14 марта 2020 года. Даниел Бабаев — призёр; руководители Азер Бабаев и Дмитрий Устинов.
 
-[Документ из личного архива](https://dimaystinov.github.io/docs/personal-awards.html#diploma-36)
+[Документ из личного архива](https://dimaystinov.ru/docs/personal-awards.html#diploma-36)
 
 
 

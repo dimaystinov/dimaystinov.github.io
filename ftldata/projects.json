@@ -22,23 +22,23 @@
     "services": [
       {
         "name": "ФТЛ Курсы",
-        "url": "https://courses.ftldata.duckdns.org/",
+        "url": "https://dimaystinov.ru/courses/",
         "description": "Каталог и уроки доступны без входа. Зарегистрируйтесь, чтобы сохранять личный прогресс и получать сертификаты.",
         "demo": "./demos/courses/"
       },
       {
         "name": "Python Tutor",
-        "url": "https://dimaystinov.github.io/pythontutor/",
+        "url": "https://dimaystinov.ru/pythontutor/",
         "description": "Обучение Python для 5–8 классов. Занятия уже ведутся. Код исполняется прямо в браузере — устанавливать Python не нужно."
       },
       {
         "name": "Tippsy Local",
-        "url": "https://tippsy.ftldata.duckdns.org/",
+        "url": "https://dimaystinov.ru/tippsy/",
         "description": "Слепая печать на русском и английском и первые программы на Python. Профили и прогресс сохраняются на устройстве ученика."
       },
       {
         "name": "Локал Квиз",
-        "url": "https://quiz.ftldata.duckdns.org/",
+        "url": "https://dimaystinov.ru/quiz/",
         "description": "Викторины с ведущим: подключение по коду или QR, таймеры, баллы и рейтинг участников.",
         "demo": "./demos/quiz/"
       }
@@ -63,7 +63,7 @@
     ],
     "video": {
       "title": "Симуляции · SimRoki",
-      "src": "https://github.com/dimaystinov/dimaystinov.github.io/releases/download/ftldata-media-2026-10-30/simroki.mp4",
+      "src": "https://dimaystinov.ru/ftldata/media/videos/simroki.mp4",
       "poster": "./media/simroki-poster.jpg"
     },
     "services": [
@@ -88,19 +88,19 @@
     ],
     "video": {
       "title": "Итоговая цель нейросетевой ходьбы",
-      "src": "https://github.com/dimaystinov/dimaystinov.github.io/releases/download/ftldata-media-2026-10-30/neural-walking-goal.mp4",
+      "src": "https://dimaystinov.ru/ftldata/media/videos/neural-walking-goal.mp4",
       "poster": "./media/neural-walking-poster.jpg",
       "portrait": true
     },
     "videos": [
       {
         "title": "Ходьба робота в MuJoCo",
-        "src": "https://github.com/dimaystinov/dimaystinov.github.io/releases/download/ftldata-media-2026-10-30/walking-mujoco-20261028.mp4",
+        "src": "https://dimaystinov.ru/ftldata/media/videos/walking-mujoco-20261028.mp4",
         "poster": "./media/walking-mujoco-20261028.jpg"
       },
       {
         "title": "Демонстрация походки в симуляторе",
-        "src": "https://github.com/dimaystinov/dimaystinov.github.io/releases/download/ftldata-media-2026-10-30/walking-simulation-20261028.mp4",
+        "src": "https://dimaystinov.ru/ftldata/media/videos/walking-simulation-20261028.mp4",
         "poster": "./media/walking-simulation-20261028.jpg"
       }
     ]

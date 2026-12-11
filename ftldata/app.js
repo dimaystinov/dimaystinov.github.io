@@ -4,7 +4,7 @@
   const status = document.querySelector('#project-status');
   const make = (tag, cls, text) => { const el = document.createElement(tag); el.className = cls; el.textContent = text; return el; };
   try {
-    const response = await fetch('./projects.json?v=20261030-media-demos');
+    const response = await fetch('./projects.json?v=20261211-domains');
     if (!response.ok) throw new Error('load');
     const projects = await response.json();
     if (!Array.isArray(projects) || projects.some(p => !p.id || !p.name || !p.category)) throw new Error('data');
@@ -15,7 +15,7 @@
       top.append(make('span', 'project-symbol', symbols[project.category]), make('span', 'status', project.status || 'Планируется'));
       card.append(top, make('p', 'tag', project.tag), make('h3', '', project.name), make('p', 'project-description', project.description));
       const button = make('button', 'project-action', 'Обсудить проект ↗'); button.type = 'button';
-      button.addEventListener('click', () => { location.href='https://ftldata.duckdns.org/#brief'; });
+      button.addEventListener('click', () => { location.href='https://t.me/dimaystinov'; });
       const details = make('details', 'project-details', ''); details.open = true;
       const summary = make('summary', '', 'О проекте'); details.append(summary);
       const body = make('div', 'details-body', '');
