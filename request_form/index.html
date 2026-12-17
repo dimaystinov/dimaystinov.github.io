@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; img-src data:">
+<title>Заявка на ресурсы ЦОД · Физтех-лицей</title>
+<style>
+:root{--ink:#162d3f;--accent:#226e73;--line:#d6e0e5;--grey:#526877;--cloud:#f6f8fa;--error:#a33322}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--cloud);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,input[type=checkbox]{cursor:pointer}
+button{border:none;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1120px,91%);margin:auto}
+header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:80px;border-bottom:1px solid var(--line);font-size:14px}
+.brand{font-size:22px;font-weight:760;letter-spacing:-1px}
+.brand span{margin-left:3px;color:var(--accent);font-weight:400}
+.intro{margin:42px 0 32px}
+.kicker{font-size:11px;letter-spacing:1.55px;font-weight:700;color:var(--accent);text-transform:uppercase}
+h1{font-size:clamp(34px,4.2vw,56px);letter-spacing:-.05em;line-height:1.09;margin:10px 0 14px;font-weight:640;text-wrap:balance}
+.intro p{margin:0;color:var(--grey);max-width:84ch}
+.layout{display:grid;grid-template-columns:minmax(0,1.74fr) minmax(330px,1fr);align-items:start;gap:clamp(24px,4vw,62px);padding-bottom:72px}
+form{min-width:0;background:white;border:1px solid var(--line);border-radius:18px;padding:0 clamp(20px,3vw,36px) 32px}
+section{padding:29px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+section+section{border-top:1px solid var(--line)}
+section>*{grid-column:1/-1}
+.half{grid-column:auto}
+h2{font-size:23px;margin:0 0 2px;letter-spacing:-.6px;display:flex;align-items:baseline;gap:12px}
+h2 span{color:var(--accent);font:500 14px ui-monospace,Menlo,monospace}
+label,legend{font-size:14px;font-weight:600;display:block}
+label,fieldset{min-width:0}
+input,select,textarea{width:100%;margin-top:7px;display:block;min-width:0;min-height:45px;padding:10px 12px;border:1px solid #bacbd4;background:#fff;border-radius:8px;font-size:16px;line-height:1.4;font-weight:400}
+textarea{resize:vertical;min-height:78px}
+input[type=date]{-webkit-appearance:none}
+input::placeholder,textarea::placeholder{color:#697e8b;opacity:1}
+small,.hint{display:block;color:var(--grey);font-size:14px;font-weight:400;margin:0}
+small{margin-top:6px;font-size:13px}
+.opt{font-weight:400;color:var(--grey);font-size:13px}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin:0 0 8px}
+.choices{display:flex;flex-wrap:wrap;gap:7px}
+.choices label{font-weight:500;cursor:pointer;position:relative}
+.choices input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}
+.choices span{display:block;padding:10px 14px;border:1px solid #bacbd4;border-radius:9px}
+.choices input:checked+span{color:#18575a;background:#edf7f6;box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);font-weight:650}
+.choices input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.fields{display:grid;gap:16px}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:450}
+input[type=checkbox]{margin:2px 0 0;width:18px;min-height:18px;flex-shrink:0;accent-color:var(--accent)}
+.shortcut{float:right;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+aside{position:sticky;top:20px;min-width:0}
+.row{margin:0 0 14px}
+.row strong{font-size:17px}
+.row button{font-size:14px;color:var(--accent);font-weight:600}
+.sheet{font:14pt/1.12 "Times New Roman",serif;color:#111;overflow-wrap:anywhere;white-space:pre-wrap;background:white}
+.sheet p{margin:0 0 4pt;break-inside:avoid}
+.sheet .right{text-align:right;margin-bottom:0}
+.sheet .title{text-align:center;font-weight:bold;margin:10pt 0}
+.sheet .sub{font-weight:bold;margin:8pt 0 4pt;break-after:avoid}
+.sheet .sign{margin-top:12pt}
+.sheet .empty{color:#647782}
+#paper{max-height:calc(100vh - 245px);overflow-y:auto!important;width:100%;display:block;text-align:left;overflow:hidden;border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px #162d3f0b;background:white;cursor:zoom-in}
+#mini{padding:8% 7% 7% 11%;font-size:clamp(8px,.86vw,10px)}
+#mini p{margin-bottom:.32em}
+#mini .title,#mini .sign{margin:1em 0}
+#mini .sub{margin:.65em 0 .25em}
+#mini .right{margin:0}
+#mini .empty{color:#91a5b0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink);color:white;min-height:49px;border-radius:11px;padding:12px 20px;font-size:15px;font-weight:600}
+.btn:hover{background:var(--accent)}
+.secondary{background:white;color:var(--ink);border:1px solid #bacbd4}
+.secondary:hover{background:#edf7f6}
+aside .btn,form>.btn{width:100%}
+aside .btn{margin:18px 0 10px}
+aside .hint{font-size:13px}
+#progress{font-size:13px;color:var(--grey);margin:14px 0 0}
+progress{display:block;width:100%;margin:7px 0 0;height:5px;border:none;border-radius:5px;overflow:hidden;background:var(--line);accent-color:var(--accent)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent)}
+dialog{background:var(--cloud);color:var(--ink);width:min(900px,96%);max-width:96%;max-height:94dvh;border:0;border-radius:14px;padding:0}
+dialog::backdrop{background:#0b2336aa}
+.actions{background:var(--cloud);position:sticky;top:0;padding:14px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.actions .btn{font-size:14px;padding:9px 14px;min-height:42px}
+.actions button:first-child{margin-right:auto;font-size:15px}
+#full{width:min(210mm,96%);margin:16px auto;padding:7% 6% 7% 11%;min-height:270mm;border:1px solid var(--line)}
+#notice{margin:14px 5%;font-size:15px}
+#notice.draft{color:var(--error)}
+input,textarea,select,fieldset{scroll-margin:80px}
+.checked :invalid:not([type=radio]):not([type=checkbox]){border-color:var(--error)}
+#mobile{display:none}
+@media(min-width:881px) and (max-height:820px){#paper{max-height:48vh;overflow-y:auto}aside{top:12px}}
+@media(max-width:880px){
+ .wrap{width:min(680px,92%)}.layout{display:block}aside{display:none}
+ header{height:64px}.intro{margin:26px 0 22px}.intro p{font-size:15px}
+ #mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -4px 16px #162d3f10;padding:10px 5% calc(10px + env(safe-area-inset-bottom));align-items:center;justify-content:space-between;font-size:14px;color:var(--accent);font-weight:600}
+ #mobile button{padding:7px 0}.layout{padding-bottom:100px}
+ #full{font-size:clamp(13px,3.2vw,18px);min-height:0;padding:6%}
+}
+@media(max-width:560px){
+ form{padding:0 16px 22px;border-radius:13px}
+ section{gap:16px;padding:22px 0}
+ .half{grid-column:1/-1}.numbers{gap:8px;grid-template-columns:1fr 1fr}.numbers label:last-child{grid-column:1/-1}
+ .choices span{padding:10px}.actions{padding:10px;gap:7px}.actions .btn{padding:8px 10px;flex-grow:1}.actions button:first-child{width:100%;text-align:left;padding:4px}
+ h2{font-size:21px}header{font-size:13px}.brand{font-size:20px}
+}
+@page{size:A4;margin:18mm 15mm 18mm 25mm}
+@media print{
+ html,body,dialog[open]{margin:0!important;padding:0!important;height:auto!important;max-height:none!important;width:auto!important;max-width:none!important;overflow:visible!important;background:white;position:static!important}
+ body>*:not(#printout){display:none!important}#printout{display:block!important;font:14pt/1.12 "Times New Roman",serif}#printout .ack{break-after:avoid}
+ dialog::backdrop{background:transparent}
+ #full{margin:0;border:0;padding:0;width:100%;min-height:0;font:14pt/1.12 "Times New Roman",serif}
+}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="/ftldata/">FTL<span>DATA</span></a><a href="/ftldata/">← На портал ЦОД</a></header>
+<main class="wrap">
+<div class="intro"><div class="kicker">Физтех-лицей им. П. Л. Капицы</div><h1>Заявка на ресурсы ЦОД</h1>
+<p>Проверьте заявку и скачайте её для подписи. Данные остаются в вашем браузере.</p></div>
+<noscript>Для формирования документа включите JavaScript в браузере.</noscript>
+<div class="layout">
+<form id="request" autocomplete="off" novalidate>
+<section>
+<h2><span>01</span>Заявитель</h2>
+<label>Фамилия, имя и отчество<input name="person" required maxlength="160" placeholder="Иванов Иван Иванович"></label>
+<fieldset><legend>Статус заявителя</legend><div class="choices">
+<label><input name="role" type="radio" value="работник Лицея" required><span>Работник</span></label>
+<label><input name="role" type="radio" value="обучающийся Лицея"><span>Обучающийся</span></label>
+<label><input name="role" type="radio" value="представитель внешнего партнёра"><span>Представитель партнёра</span></label>
+</div></fieldset>
+<label id="detailField" hidden><span id="detailName"></span><input name="detail" required disabled maxlength="200"></label>
+<label id="contractField" hidden>Договор с Лицеем<input name="contract" disabled required maxlength="180" placeholder="Номер и дата договора"></label>
+<label>Контакт для связи<input name="contact" required maxlength="180" placeholder="Электронная почта или телефон"></label>
+</section>
+<section>
+<h2><span>02</span>Проект</h2>
+<label>Название проекта<input name="project" maxlength="160" required placeholder="Например, сайт олимпиады по информатике"></label>
+<label>Цель проекта<textarea name="goal" maxlength="1200" required rows="2" placeholder="Что вы планируете сделать с помощью ЦОД?"></textarea></label>
+<div><button type="button" class="shortcut" data-fill="lead">Я веду проект</button><label for="lead">Кто ведёт проект</label><input id="lead" name="lead" maxlength="160" required placeholder="ФИО"></div>
+<div><button type="button" class="shortcut" data-fill="members">Только я</button><label for="members">Пользователи проекта</label><textarea id="members" name="members" required rows="2" maxlength="2400" placeholder="ФИО каждого пользователя с новой строки"></textarea><small>Укажите всех, кому нужен доступ к ресурсам проекта.</small></div>
+<label>Программы и сайты проекта<textarea name="software" maxlength="800" required rows="2" placeholder="Например, Python, PostgreSQL, сайт олимпиады"></textarea></label>
+</section>
+<section>
+<h2><span>03</span>Ресурсы и срок</h2>
+<div class="numbers">
+<label>Ядра CPU<input type="number" name="cpu" required min="1" step="1" placeholder="2"></label>
+<label>Память, ГБ<input type="number" name="ram" min="0.1" step="0.1" required placeholder="4"></label>
+<label>Диск, ГБ<input type="number" name="disk" min="0.1" step="0.1" required placeholder="20"></label>
+</div>
+<label class="check"><input type="checkbox" name="gpu">Нужен графический ускоритель (GPU)</label>
+<label id="gpuField" hidden>Какой ускоритель нужен и для чего<textarea name="gpuInfo" required disabled rows="2" maxlength="500" placeholder="Задача, модель или объём видеопамяти"></textarea></label>
+<label class="half">Дата начала<input type="date" name="start" min="2000-01-01" max="9999-12-31" required></label>
+<label class="half">Дата окончания включительно<input type="date" name="end" min="2000-01-01" max="9999-12-31" required></label>
+<p class="hint" id="terms">Выгрузите данные до конца последнего дня. Без продления срока дальнейший доступ не гарантируется. Данные и программы проекта удаляются, ресурсы освобождаются для новых пользователей.</p>
+</section>
+<section>
+<h2><span>04</span>Сайт и доступ</h2>
+<label>Где опубликовать сайт<select name="publish" required><option value="">Выберите вариант</option><option>Не требуется</option><option>В сети Лицея</option><option>В Интернете</option><option>В сети Лицея и в Интернете</option></select></label>
+<label id="urlField" hidden>Желаемый поддомен или путь <span class="opt">необязательно</span><input name="url" disabled maxlength="240" placeholder="Например, /olympiad"></label>
+<label>Желаемый логин Ubuntu <span class="opt">необязательно</span><input name="login" maxlength="64" autocapitalize="off" spellcheck="false" placeholder="Например, ivanov"></label>
+<label>Публичный SSH-ключ <span class="opt">при наличии</span><select name="key"><option>Не указан</option><option>Уже передан</option><option>Будет передан отдельно</option></select><small>Не указывайте пароли и закрытые ключи в заявке.</small></label>
+</section>
+<section>
+<h2><span>05</span>Данные и подтверждение</h2>
+<fieldset><legend>Планируется обработка персональных данных конечных пользователей?</legend><div class="choices"><label><input name="personal" type="radio" value="Нет" required><span>Нет</span></label><label><input name="personal" type="radio" value="Да"><span>Да</span></label></div></fieldset>
+<div class="fields" id="personalFields" hidden>
+<label>Категории персональных данных<textarea name="categories" required disabled rows="2" maxlength="600" placeholder="Укажите категории без самих данных"></textarea></label>
+<label>Оператор персональных данных<input name="operator" required disabled maxlength="220"></label>
+<label>Уполномоченное оператором лицо<input name="delegate" required disabled maxlength="220"></label>
+<label>Основание полномочий <span class="opt">если требуется</span><input name="basis" disabled maxlength="240"></label>
+<label>Исполнитель поручения <span class="opt">если требуется</span><input name="agent" disabled maxlength="220"></label>
+</div>
+<label>Дата заявки<input type="date" name="signed" required min="2000-01-01" max="9999-12-31"></label>
+<label class="check"><input name="confirmRead" type="checkbox" required><span id="confirmation">С Положением о ЦОД, условиями освобождения ресурсов и удаления данных ознакомлен.</span></label>
+<p class="hint">Положение можно запросить у ответственного за ЦОД. Готовую заявку подпишите и передайте ему.</p>
+</section>
+<button class="btn" type="submit">Сформировать заявку →</button>
+</form>
+<aside>
+<div class="row"><strong>Ваша заявка</strong><button type="button" data-preview>Увеличить ↗</button></div>
+<button type="button" id="paper" data-preview aria-label="Открыть предварительный просмотр"><span class="sheet" id="mini" aria-hidden="true" style="display:block"></span></button>
+<div id="progress"></div><progress id="bar" max="5" value="0" aria-label="Заполнено разделов"></progress>
+<button class="btn" type="submit" form="request">Сформировать заявку →</button>
+<p class="hint">Можно скачать Word или сохранить PDF через печать. Заявка не отправляется автоматически.</p>
+</aside>
+</div>
+</main>
+<div id="mobile"><span id="count"></span><button data-preview type="button">Предпросмотр ↗</button></div>
+<article class="sheet" id="printout" style="display:none"></article>
+<dialog id="modal" aria-label="Предварительный просмотр заявки">
+<div class="actions"><button type="button" id="edit">← К форме</button><button type="button" class="btn secondary" id="print">Печать / PDF</button><button type="button" class="btn" id="download">Скачать Word</button><button type="button" class="btn" id="finish">Дозаполнить форму →</button></div>
+<p id="notice"></p>
+<article id="full" class="sheet"></article>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const form=$('request'), fields=form.elements;
+const today=new Date();
+fields.signed.value=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const detailLabels=['Должность и подразделение','Класс','Организация'];
+let lastRole='',lines=[];
+function show(id,on){
+  $(id).hidden=!on;
+  $(id).querySelectorAll('input,textarea,select').forEach(el=>el.disabled=!on);
+}
+function refresh(){
+  const role=fields.role.value, pos=Array.from(fields.role).findIndex(r=>r.checked);
+  if(lastRole && lastRole!==role)fields.detail.value='';
+  lastRole=role;
+  $('detailName').textContent=detailLabels[pos]||'';
+  show('detailField',pos>=0);
+  show('contractField',pos===2);
+  show('gpuField',fields.gpu.checked);
+  show('urlField',fields.publish.selectedIndex>1);
+  show('personalFields',fields.personal.value==='Да');
+  for(const el of form.querySelectorAll('input,textarea')){
+    el.setCustomValidity('');
+    if(el.disabled)continue;
+    if(el.required && el.value && !el.value.trim())el.setCustomValidity('Заполните поле.');
+    if(/-----BEGIN [^\n]*PRIVATE KEY-----/.test(el.value))el.setCustomValidity('Удалите закрытый ключ из заявки.');
+  }
+  if(fields.start.value && fields.end.value && fields.end.valueAsNumber<fields.start.valueAsNumber)
+    fields.end.setCustomValidity('Дата окончания не может быть раньше даты начала.');
+  const completed=[...form.querySelectorAll('section')].filter(s=>[...s.querySelectorAll('input,select,textarea')].every(e=>!e.willValidate||e.validity.valid)).length;
+  $('bar').value=completed;
+  $('progress').textContent='Заполнено разделов: '+completed+' из 5';
+  $('count').textContent=completed+' из 5 разделов';
+  lines=application();
+  draw('mini');
+}
+function application(){
+  const data=new FormData(form), result=[];
+  const val=k=>String(data.get(k)||'').trim();
+  const date=k=>val(k).split('-').reverse().join('.');
+  const add=(text,style='')=>result.push({text,style});
+  const field=(title,value)=>add(title+': '+(value||'__________________'));
+  add('Ответственному за организацию работы ЦОД','right');
+  add('АНОО «Физтех-лицей» им. П. Л. Капицы','right');
+  add('ЗАЯВКА\nна предоставление ресурсов и доступа к ЦОД','title');
+  field('Заявитель',val('person'));
+  field('Статус',val('role'));
+  field($('detailName').textContent||'Должность и подразделение / класс / организация',val('detail'));
+  if(data.has('contract'))field('Договор с Лицеем',val('contract'));
+  field('Контакт для связи',val('contact'));
+  add('Прошу предоставить ресурсы ЦОД для указанного ниже проекта.','request');
+  field('Название проекта',val('project'));
+  field('Цель',val('goal'));
+  field('Пользователи проекта',val('members').split(/\n+/).map(v=>v.trim()).filter(Boolean).join(', '));
+  field('Проект ведёт',val('lead'));
+  field('Программы и сайты',val('software'));
+  add('Необходимые ресурсы и доступ','sub');
+  const num=k=>val(k).replace('.',',')||'___';
+  add('Ядра CPU: '+num('cpu')+'     Оперативная память: '+num('ram')+' ГБ     Диск: '+num('disk')+' ГБ');
+  field('Графический ускоритель',data.has('gpu')?val('gpuInfo'):'не требуется');
+  field('Публикация сайта',val('publish'));
+  if(val('url'))field('Поддомен или путь',val('url'));
+  if(val('login'))field('Желаемый логин Ubuntu',val('login'));
+  field('Публичный SSH-ключ',val('key').toLowerCase());
+  add('Срок использования: с '+(date('start')||'__________')+' по '+(date('end')||'__________')+' включительно.');
+  add('Данные можно выгрузить по указанную дату включительно. Если срок не продлён, после этой даты доступ к пользовательской среде не гарантируется. Данные и программы проекта удаляются, а ресурсы освобождаются для новых пользователей.');
+  field('Обработка персональных данных конечных пользователей',val('personal').toLowerCase());
+  if(val('personal')==='Да'){
+    field('Категории данных',val('categories'));
+    field('Оператор персональных данных',val('operator'));
+    field('Уполномоченное оператором лицо',val('delegate'));
+    if(val('basis'))field('Основание полномочий',val('basis'));
+    if(val('agent'))field('Исполнитель поручения',val('agent'));
+  }
+  add((data.has('confirmRead')?'':'☐ ')+$('confirmation').textContent,'ack');
+  add((date('signed')||'__________')+'     _____________ / '+(val('person')||'__________________'),'sign');
+  return result;
+}
+function draw(id){
+  const frag=document.createDocumentFragment();
+  for(const l of lines){
+    const p=document.createElement('p');
+    p.className=l.style;
+    if(l.text.includes('________'))p.classList.add('empty');
+    p.textContent=l.text;
+    frag.append(p);
+  }
+  $(id).replaceChildren(frag);
+}
+function preview(){
+  refresh();
+  const ok=form.checkValidity();
+  $('notice').textContent=ok?'Заявка сформирована. Скачайте документ, подпишите и передайте ответственному за ЦОД.':'Черновик. Чтобы скачать заявку, заполните обязательные поля и подтвердите ознакомление с условиями.';
+  $('notice').className=ok?'':'draft';
+  $('print').hidden=$('download').hidden=!ok;
+  $('finish').hidden=ok;
+  draw('full');
+  $('modal').showModal();
+  $('modal').scrollTop=0;
+}
+function check(){
+  refresh();
+  form.classList.add('checked');
+  const bad=form.querySelector('input:invalid,textarea:invalid,select:invalid');
+  if(!bad)return true;
+  bad.scrollIntoView({block:'center'});
+  bad.focus({preventScroll:true});
+  bad.reportValidity();
+  return false;
+}
+form.addEventListener('input',refresh);
+form.addEventListener('change',refresh);
+form.addEventListener('submit',e=>{e.preventDefault();if(check())preview()});
+document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=preview);
+document.querySelectorAll('[data-fill]').forEach(b=>b.onclick=()=>{
+  if(!fields.person.value.trim()){fields.person.focus();fields.person.reportValidity();return}
+  const el=fields[b.dataset.fill];
+  if(el.value.trim() && el.value!==fields.person.value && !confirm('Заменить введённый текст на ФИО заявителя?'))return;
+  el.value=fields.person.value.trim();
+  refresh();
+});
+$('edit').onclick=()=>$('modal').close();
+$('finish').onclick=()=>{$('modal').close();check()};
+$('print').onclick=()=>{if(form.checkValidity())window.print()};
+window.addEventListener('pageshow',refresh);
+window.addEventListener('beforeprint',()=>{
+  refresh();
+  draw('printout');
+  if(!form.checkValidity()) $('printout').prepend('ЧЕРНОВИК · Форма заполнена не полностью');
+});
+refresh();
+
+// Minimal uncompressed ZIP for the three UTF-8 OOXML parts. No network or storage.
+function zip(files){
+  const encode=s=>new TextEncoder().encode(s);
+  function bytes(...fields){
+    const out=[];
+    for(const [size,value] of fields)
+      for(let i=0;i<size;i++)out.push((value>>>(8*i))&255);
+    return new Uint8Array(out);
+  }
+  const parts=[],directory=[];
+  let offset=0;
+  for(const [path,xml] of Object.entries(files)){
+    const name=encode(path),body=encode(xml);
+    let crc=0xffffffff;
+    for(const b of body){
+      crc^=b;
+      for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);
+    }
+    const meta=bytes([2,20],[2,0],[2,0],[2,0],[2,33],[4,~crc],[4,body.length],[4,body.length],[2,name.length],[2,0]);
+    const file=bytes([4,0x04034b50]);
+    parts.push(file,meta,name,body);
+    directory.push(bytes([4,0x02014b50],[2,20]),meta,bytes([2,0],[2,0],[2,0],[4,0],[4,offset]),name);
+    offset+=file.length+meta.length+name.length+body.length;
+  }
+  const size=directory.reduce((n,a)=>n+a.length,0),count=Object.keys(files).length;
+  const end=bytes([4,0x06054b50],[2,0],[2,0],[2,count],[2,count],[4,size],[4,offset],[2,0]);
+  return new Blob([...parts,...directory,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function word(){
+  const escape=s=>s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const xml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const para=lines.map(({text,style})=>{
+    const align=style==='title'?'center':style==='right'?'right':'left';
+    const keep=['title','sub','ack','request'].includes(style)?'<w:keepNext/>':'';
+    const bold=['title','sub'].includes(style)?'<w:b/>':'';
+    const before=['title','sign','sub'].includes(style)?150:0;
+    const after=style==='right'?0:style==='title'?150:60;
+    const content=escape(text).split('\n').map(s=>'<w:t xml:space="preserve">'+s+'</w:t>').join('<w:br/>');
+    return '<w:p><w:pPr>'+keep+'<w:keepLines/><w:spacing w:before="'+before+'" w:after="'+after+'" w:line="240" w:lineRule="auto"/><w:jc w:val="'+align+'"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>'+bold+'<w:sz w:val="28"/><w:lang w:val="ru-RU"/></w:rPr>'+content+'</w:r></w:p>';
+  }).join('');
+  return zip({
+    '[Content_Types].xml':xml+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+    '_rels/.rels':xml+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>',
+    'word/document.xml':xml+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+para+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="850" w:bottom="1020" w:left="1417" w:header="450" w:footer="450" w:gutter="0"/></w:sectPr></w:body></w:document>'
+  });
+}
+$('download').onclick=()=>{
+  if(!form.checkValidity())return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(word());
+  a.download='Заявка на ресурсы ЦОД — '+fields.signed.value+'.docx';
+  document.body.append(a);
+  a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+</script>
+</body>
+</html>
